@@ -1,0 +1,15 @@
+{
+  "$schema": "https://apify.com/schemas/v1/output.json",
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of the Bulk Email Verifier",
+  "description": "One verification result per email address or domain, stored in the default dataset.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Email verification results",
+      "description": "Per-input verification results: verdict, deliverability score (0-100), MX records, mail provider, SPF/DMARC, disposable/role/free-provider flags and typo suggestions.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
