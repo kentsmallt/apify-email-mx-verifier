@@ -58,3 +58,86 @@ Import [`examples/n8n-workflow.json`](examples/n8n-workflow.json) into n8n: Trig
 ## Responsible Use
 
 Only verify email lists you are legally allowed to process, and comply with anti-spam laws (CAN-SPAM, GDPR, CASL). MIT License.
+
+<!-- growth-wave1-cro -->
+## Example Input & Output (Bulk Email Verification)
+
+Use this Actor as a **bulk email verifier**, an **MX / SPF / DMARC checker**, a **disposable email detector**, or an **email typo fixer** before importing a list into a CRM or outreach tool.
+
+**Input**:
+
+```json
+{
+  "emails": ["hello@example.com", "google.com", "test@mailinator.com", "user@gmial.com"],
+  "maxConcurrency": 20
+}
+```
+
+**Run it from the REST API**:
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/0xnut6~apify-email-mx-verifier/run-sync-get-dataset-items?token=$APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"emails": ["user@gmial.com", "google.com"]}'
+```
+
+**Example output row** (real run on the default sample, `user@gmial.com`; the `reasons` list is shortened):
+
+```json
+{
+  "input": "user@gmial.com",
+  "kind": "email",
+  "email": "user@gmial.com",
+  "domain": "gmial.com",
+  "status": "ok",
+  "charged": true,
+  "verdict": "risky",
+  "deliverabilityScore": 0,
+  "syntaxValid": true,
+  "mxRecords": [],
+  "hasMx": false,
+  "mxFallbackA": true,
+  "provider": "Implicit MX (A/AAAA)",
+  "spf": {
+    "present": false,
+    "record": null,
+    "policy": null
+  },
+  "dmarc": {
+    "present": false,
+    "record": null,
+    "policy": null
+  },
+  "isDisposable": false,
+  "isRoleAccount": false,
+  "isFreeProvider": false,
+  "typoSuggestion": "gmail.com",
+  "reasons": [
+    "No MX; falls back to A/AAAA (implicit MX)",
+    "No SPF record",
+    "... 2 more"
+  ],
+  "error": null,
+  "checkedAt": "2026-12-24T18:30:48Z"
+}
+```
+
+Default sample results from the same run: `google.com` -> `deliverable` (100), `test@mailinator.com` -> `disposable` (5), `hello@example.com` -> `undeliverable` (20, Null MX), `user@gmial.com` -> `risky` (0, typo suggestion `gmail.com`).
+
+**How to read the output**
+
+| Field | Meaning |
+|---|---|
+| `verdict` | `deliverable`, `risky`, `undeliverable` or `disposable` |
+| `deliverabilityScore` | Composite 0-100 score |
+| `mxRecords`, `hasMx`, `mxFallbackA` | MX answers; `mxFallbackA: true` means no MX but an A/AAAA record exists (implicit MX) |
+| `provider` | Detected mail provider (Google Workspace, Microsoft 365, ...) |
+| `spf`, `dmarc` | Record presence and policy |
+| `isDisposable`, `isRoleAccount`, `isFreeProvider` | Risk flags |
+| `typoSuggestion` | Suggested correction for likely domain typos |
+| `reasons` | Human-readable explanation of the verdict |
+| `charged` | `false` for malformed or failed checks, which are not billed |
+
+**Try it free, then scale**
+- Free browser check: [Email Deliverability Checker](https://kentsmallt.github.io/devsecops-kits/tools/email-deliverability-checker.html)
+- Enrich company websites with tech stack, pricing and contact links: [Website Tech & Contact Extractor](https://apify.com/0xnut6/apify-website-tech-contact-extractor)
