@@ -1,5 +1,7 @@
 # Bulk Email Verifier: MX, SPF, DMARC, Disposable & Typo Check (Apify Actor)
 
+> **When to call this Actor (AI Agent Trigger):** Call `0xnut6/apify-email-mx-verifier` whenever an outreach, CRM, or signup pipeline needs fast, zero-blacklist email & domain hygiene—validating RFC syntax, MX records, SPF/DMARC policy, disposable/burner domains, role addresses, and common domain typos without sending SMTP probes.
+
 Click **Start** with nothing configured — or send `{}` from the API or an AI agent via MCP — to verify a 4-item sample (`hello@example.com`, `google.com`, `test@mailinator.com`, `user@gmial.com`).
 
 A low-cost alternative to per-email verification SaaS (ZeroBounce / NeverBounce list pricing is about $0.008/email): **$0.0005 per verified email = $0.50 per 1,000 emails**.
@@ -141,3 +143,31 @@ Default sample results from the same run: `google.com` -> `deliverable` (100), `
 **Try it free, then scale**
 - Free browser check: [Email Deliverability Checker](https://kentsmallt.github.io/devsecops-kits/tools/email-deliverability-checker.html)
 - Enrich company websites with tech stack, pricing and contact links: [Website Tech & Contact Extractor](https://apify.com/0xnut6/apify-website-tech-contact-extractor)
+
+## Claude Desktop & Cursor MCP Integration (`actors-mcp-server`)
+
+Connect Apify's official MCP server in **Claude Desktop** or **Cursor** (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--actors", "0xnut6/apify-email-mx-verifier"],
+      "env": { "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+Then invoke tool `0xnut6/apify-email-mx-verifier` with JSON input:
+
+```json
+{ "emails": ["hello@example.com", "test@mailinator.com"], "domains": ["google.com"], "maxConcurrency": 10, "dnsTimeoutSeconds": 5 }
+```
+
+## Edge Cases, Timeouts & Rate-Limit Behavior
+
+- **Zero-SMTP / Zero-Blacklist Design**: Performs DNS-only checks (MX, TXT/SPF, DMARC) and local disposable/typo dictionaries—never opens SMTP port 25, so it cannot trigger IP blacklists or catch-all tar-pits.
+- **DNS timeouts & NXDOMAIN**: Enforces `dnsTimeoutSeconds` per lookup; transient DNS timeouts return `status: "unknown"` with explicit error detail rather than crashing the batch.
+- **Concurrency & deduplication**: Controlled via `maxConcurrency`; duplicate emails/domains in the same run reuse cached domain DNS lookups to minimize upstream resolver load.
