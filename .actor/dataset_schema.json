@@ -1,0 +1,172 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "input": {
+        "type": "string"
+      },
+      "kind": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "email": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "domain": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "type": "string"
+      },
+      "charged": {
+        "type": "boolean"
+      },
+      "verdict": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "deliverabilityScore": {
+        "type": "integer"
+      },
+      "syntaxValid": {
+        "type": "boolean"
+      },
+      "mxRecords": {
+        "type": "array"
+      },
+      "hasMx": {
+        "type": "boolean"
+      },
+      "mxFallbackA": {
+        "type": "boolean"
+      },
+      "provider": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "spf": {
+        "type": "object"
+      },
+      "dmarc": {
+        "type": "object"
+      },
+      "isDisposable": {
+        "type": "boolean"
+      },
+      "isRoleAccount": {
+        "type": "boolean"
+      },
+      "isFreeProvider": {
+        "type": "boolean"
+      },
+      "typoSuggestion": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "reasons": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "checkedAt": {
+        "type": "string"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Email Deliverability Overview",
+      "transformation": {
+        "fields": [
+          "input",
+          "status",
+          "verdict",
+          "deliverabilityScore",
+          "provider",
+          "hasMx",
+          "isDisposable",
+          "isRoleAccount",
+          "typoSuggestion",
+          "charged",
+          "reasons",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "input": {
+            "label": "Input",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "verdict": {
+            "label": "Verdict",
+            "format": "text"
+          },
+          "deliverabilityScore": {
+            "label": "Score (0-100)",
+            "format": "number"
+          },
+          "provider": {
+            "label": "Mail Provider",
+            "format": "text"
+          },
+          "hasMx": {
+            "label": "Has MX",
+            "format": "boolean"
+          },
+          "isDisposable": {
+            "label": "Disposable",
+            "format": "boolean"
+          },
+          "isRoleAccount": {
+            "label": "Role Account",
+            "format": "boolean"
+          },
+          "typoSuggestion": {
+            "label": "Typo Suggestion",
+            "format": "text"
+          },
+          "charged": {
+            "label": "Charged",
+            "format": "boolean"
+          },
+          "reasons": {
+            "label": "Reasons",
+            "format": "array"
+          },
+          "error": {
+            "label": "Error",
+            "format": "text"
+          }
+        }
+      }
+    }
+  }
+}

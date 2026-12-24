@@ -1,0 +1,17 @@
+{
+  "actorSpecification": 1,
+  "name": "email-mx-verifier",
+  "title": "Bulk Email Verifier: MX, SPF, DMARC, Disposable & Typo Check",
+  "description": "Batch-verify emails and domains with zero-blacklist DNS-layer checks: RFC-5322 syntax, MX + A/AAAA fallback, SPF, DMARC, mail provider (Google Workspace, Microsoft 365, Proton...), disposable (700+ domains), role accounts, typo suggestions (gmial.com). 0-100 deliverability score. No SMTP probing. 256MB, Pay-Per-Event.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024
+}

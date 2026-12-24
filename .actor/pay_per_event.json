@@ -1,0 +1,7 @@
+{
+  "verify-result": {
+    "eventTitle": "Completed Email / Domain Verification",
+    "eventDescription": "Charged only when an email or domain completes syntax + DNS checks and returns a verdict. Malformed inputs, NXDOMAIN and DNS timeouts are $0.",
+    "eventPriceUsd": 0.0005
+  }
+}

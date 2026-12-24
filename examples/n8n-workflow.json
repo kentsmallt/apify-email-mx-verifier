@@ -1,0 +1,229 @@
+{
+  "name": "Email List Hygiene Pipeline (Apify Email MX Verifier)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Setup\n1. Create a **Header Auth** credential: Name `Authorization`, Value `Bearer <YOUR_APIFY_TOKEN>` and attach it to the Apify HTTP node.\n2. Replace `kentsmallt~email-mx-verifier` with your Actor ID if different.\n3. Optionally put `{ \"emails\": [\"a@example.com\"] }` on the trigger output.\nActor: https://github.com/kentsmallt/apify-email-mx-verifier (PPE `verify-result`). DNS-layer only, no SMTP probing.",
+        "height": 320,
+        "width": 420
+      },
+      "id": "a0",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/kentsmallt~email-mx-verifier/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"emails\": {{ JSON.stringify($json.emails || [\"hello@example.com\", \"google.com\", \"test@mailinator.com\", \"user@gmial.com\"]) }}\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "a2",
+      "name": "Run Apify email-mx-verifier",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.verdict }}",
+                    "rightValue": "deliverable",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "deliverable"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Review / Suppress (risky, disposable, undeliverable, errors)"
+        }
+      },
+      "id": "a3",
+      "name": "Deliverable?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "email",
+              "name": "email",
+              "value": "={{ $json.email || $json.input }}",
+              "type": "string"
+            },
+            {
+              "id": "score",
+              "name": "score",
+              "value": "={{ $json.deliverabilityScore }}",
+              "type": "string"
+            },
+            {
+              "id": "provider",
+              "name": "provider",
+              "value": "={{ $json.provider }}",
+              "type": "string"
+            },
+            {
+              "id": "verdict",
+              "name": "verdict",
+              "value": "={{ $json.verdict }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b0",
+      "name": "Clean List (deliverable)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "email",
+              "name": "email",
+              "value": "={{ $json.email || $json.input }}",
+              "type": "string"
+            },
+            {
+              "id": "verdict",
+              "name": "verdict",
+              "value": "={{ $json.verdict }}",
+              "type": "string"
+            },
+            {
+              "id": "status",
+              "name": "status",
+              "value": "={{ $json.status }}",
+              "type": "string"
+            },
+            {
+              "id": "typoSuggestion",
+              "name": "typoSuggestion",
+              "value": "={{ $json.typoSuggestion }}",
+              "type": "string"
+            },
+            {
+              "id": "reasons",
+              "name": "reasons",
+              "value": "={{ ($json.reasons || []).join(' | ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1",
+      "name": "Review / Suppress (risky, disposable, undeliverable, errors)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        780,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Apify email-mx-verifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify email-mx-verifier": {
+      "main": [
+        [
+          {
+            "node": "Deliverable?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deliverable?": {
+      "main": [
+        [
+          {
+            "node": "Clean List (deliverable)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review / Suppress (risky, disposable, undeliverable, errors)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
