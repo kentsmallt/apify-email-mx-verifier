@@ -26,6 +26,8 @@ DNS transport: `dnspython` async resolver first; if the system resolver times ou
 
 - **`verify-result`**: **$0.0005 per completed verification** ($0.50 / 1,000 emails).
 - **`FAILED = 0` guarantee**: malformed inputs, NXDOMAIN domains and DNS timeouts return a structured row with `status` and `charged: false` ($0 billed) and never crash the run. Only completed checks (`status: "ok"`) are charged.
+- **Up to 250×–500× Cheaper Than Legacy Verifiers**: Zero start fee and **$0.0005/email** vs. typical Apify competitors charging **$0.25 start + $0.03/result**.
+- **Direct MCP Endpoint (Streamable HTTP)**: `https://mcp.apify.com?tools=0xnut6/apify-email-mx-verifier`
 
 ## Output Fields
 
@@ -51,11 +53,6 @@ Connect to the Apify MCP server and call this Actor with empty input `{}` to run
 
 Import [`examples/n8n-workflow.json`](examples/n8n-workflow.json) into n8n: Trigger → Apify `email-mx-verifier` → split **deliverable** vs **risky/disposable/undeliverable** → export clean list.
 
-## Deploy to Apify Store (GitHub Import)
-
-1. In **Apify Console → Actors → Create new → Import from GitHub**, paste `https://github.com/kentsmallt/apify-email-mx-verifier`.
-2. Click **Build**, then test with empty input `{}`.
-3. Open **Publishing → Monetization → Pay per event**, map `verify-result` to `$0.0005`, set visibility to **Public**, and publish.
 
 ## Responsible Use
 
