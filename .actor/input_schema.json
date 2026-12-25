@@ -1,6 +1,6 @@
 {
   "title": "Bulk Email & Domain MX Verifier Input",
-  "description": "Click Start with nothing configured (or send {} via API/MCP) to verify a 4-item sample: a normal address, google.com, a disposable address, and a typo domain.",
+  "description": "Click Start with nothing configured (or send {} via API/MCP) to verify a 4-item sample: a normal address, google.com, a disposable address, and a typo domain. Provide at least one of `emails` or `domains` (at least one input array is required).",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
