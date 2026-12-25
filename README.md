@@ -159,4 +159,7 @@ Pair this Actor with the rest of our Pay-Per-Event data & security stack (all 25
 | [AI Search & GEO Readiness Auditor](https://apify.com/0xnut6/apify-ai-readiness-geo-auditor) | **$0.50 / 1,000** | 0-100 AI-readiness score, llms.txt, AI bot rules & prompt-injection flags |
 | [MCP Config Security Auditor](https://apify.com/0xnut6/apify-mcp-security-auditor) | **$1.00 / 1,000** | Static security & prompt-injection scanner for mcp.json and AI tool configs |
 
-Looking for complete offline B2B outreach templates, deliverability checklists, and cold-email ROI calculators? Browse our standalone developer & business toolkits at [nutty230.gumroad.com](https://nutty230.gumroad.com/).
+Looking for complete offline B2B outreach templates, deliverability checklists, and cold-email ROI calculators? Browse our standalone developer & business toolkits at [nutty230.gumroad.com](https://nutty230.gumroad.com/?utm_source=github&utm_medium=readme).
+
+---
+**Built by Kent (@0xnut6)** · Run this Actor: [apify.com/0xnut6/apify-email-mx-verifier](https://apify.com/0xnut6/apify-email-mx-verifier?utm_source=github&utm_medium=readme) · Free ready-to-import n8n workflow for this Actor: [`workflows/01-email-mx-verifier-n8n.json`](https://github.com/kentsmallt/apify-n8n-templates/blob/main/workflows/01-email-mx-verifier-n8n.json) · [GitHub `kentsmallt`](https://github.com/kentsmallt) · [X `@0xnut6`](https://x.com/0xnut6)
