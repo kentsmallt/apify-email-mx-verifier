@@ -6,6 +6,25 @@ Clean B2B outreach lists, flag disposable signups, and audit domain mail authent
 
 ---
 
+## For AI Agents & MCP Clients
+
+- **Hosted MCP Endpoint (Claude, Cursor, Windsurf, LangChain, n8n):**
+  ```text
+  https://mcp.apify.com?tools=0xnut6/apify-email-mx-verifier
+  ```
+- **Apify Store Page:** [apify.com/0xnut6/apify-email-mx-verifier](https://apify.com/0xnut6/apify-email-mx-verifier)
+- **Pay-Per-Event Pricing:** **$0.0005 / `verify-email` ($0.50 / 1,000 emails)** (Apify's $5/mo free tier covers 5,000–10,000 calls at $0 out of pocket; $0 charged on failed inputs).
+- **1-Click Free n8n Workflow Template:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/) (`02-email-mx-verifier.json`).
+- **Quick JSON Input Example:**
+  ```json
+  {
+  "emails": ["founder@marginlumen.com", "test@mailinator.com"]
+}
+  ```
+
+---
+
+
 ## Why Growth & RevOps Teams Choose This Actor
 
 - **Zero Monthly Commitment:** Pay only for completed `verify-result` events. Apify's $5 free monthly credit covers **10,000 email or domain verifications every month** at $0 out of pocket.
@@ -163,3 +182,12 @@ Looking for complete offline B2B outreach templates, deliverability checklists, 
 
 ---
 **Built by Kent (@0xnut6)** · Run this Actor: [apify.com/0xnut6/apify-email-mx-verifier](https://apify.com/0xnut6/apify-email-mx-verifier?utm_source=github&utm_medium=readme) · Free ready-to-import n8n workflow for this Actor: [`workflows/01-email-mx-verifier-n8n.json`](https://github.com/kentsmallt/apify-n8n-templates/blob/main/workflows/01-email-mx-verifier-n8n.json) · [GitHub `kentsmallt`](https://github.com/kentsmallt) · [X `@0xnut6`](https://x.com/0xnut6)
+
+---
+
+## Built by Kent (@0xnut6) — Official Links & Trust Verification
+
+- **Flagship AI-Agent & Merchant Platform:** [marginlumen.com](https://marginlumen.com/) ([llms.txt](https://marginlumen.com/llms.txt) · [agent.json](https://marginlumen.com/.well-known/agent.json) · [openapi.json](https://marginlumen.com/openapi.json))
+- **All 5 Public Apify Actors:** [apify.com/0xnut6](https://apify.com/0xnut6) · **Free n8n Templates:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/)
+- **Related One-Time Pro Kits on Gumroad:** [Solopreneur AI Automation Vault ($24)](https://nutty230.gumroad.com/l/solopreneur-ai-automation-vault) · [All kits at nutty230.gumroad.com](https://nutty230.gumroad.com/)
+- **Verify Builder Identity:** [GitHub `kentsmallt`](https://github.com/kentsmallt) · [X `@0xnut6`](https://x.com/0xnut6) (Ex-Acer mobile firmware R&D engineer)
