@@ -1,4 +1,4 @@
-# Bulk Email MX, SPF & DMARC Verifier — $0.50 / 1K (No SMTP)
+# Bulk Email Verifier & Validator — MX, SPF & DMARC ($0.50 / 1K, No SMTP)
 
 Clean B2B outreach lists, flag disposable signups, and audit domain mail authentication at **$0.0005 per verified email ($0.50 per 1,000)** — up to **250× cheaper** than legacy $125/month email-validation SaaS plans and **$0.00 on invalid syntax, NXDOMAIN, or DNS timeouts**.
 
@@ -14,7 +14,7 @@ Clean B2B outreach lists, flag disposable signups, and audit domain mail authent
   ```
 - **Apify Store Page:** [apify.com/0xnut6/apify-email-mx-verifier](https://apify.com/0xnut6/apify-email-mx-verifier)
 - **Pay-Per-Event Pricing:** **$0.0005 / `verify-email` ($0.50 / 1,000 emails)** (Apify's $5/mo free tier covers 5,000–10,000 calls at $0 out of pocket; $0 charged on failed inputs).
-- **1-Click Free n8n Workflow Template:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/) (`02-email-mx-verifier.json`).
+- **1-Click Free n8n Workflow Template:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/) (`01-email-mx-verifier-n8n.json`).
 - **Quick JSON Input Example:**
   ```json
   {
@@ -185,9 +185,15 @@ Looking for complete offline B2B outreach templates, deliverability checklists, 
 
 ---
 
+## Need a 1,000-Lead List Cleaned for You in 24 Hours?
+
+Don't want to wire Apify or n8n yourself? Book our fixed-price **[MarginLumen 1,000-Lead Email DNS/MX/SPF/DMARC Hygiene & Risk Audit ($99 USD, 24h turnaround)](https://marginlumen.com/services/)** — or get an **[n8n Workflow Fix / 2-App Automation Setup ($79 USD, 24h)](https://marginlumen.com/services/)**. Fixed price, pay only after scope confirmation, 100% money-back guarantee if we miss the window.
+
+---
+
 ## Built by Kent (@0xnut6) — Official Links & Trust Verification
 
-- **Flagship AI-Agent & Merchant Platform:** [marginlumen.com](https://marginlumen.com/) ([llms.txt](https://marginlumen.com/llms.txt) · [agent.json](https://marginlumen.com/.well-known/agent.json) · [openapi.json](https://marginlumen.com/openapi.json))
+- **Flagship AI-Agent & Merchant Platform:** [marginlumen.com](https://marginlumen.com/) · [Fixed-Price Services ($79/$99/$149)](https://marginlumen.com/services/) ([llms.txt](https://marginlumen.com/llms.txt) · [agent.json](https://marginlumen.com/.well-known/agent.json) · [openapi.json](https://marginlumen.com/openapi.json))
 - **All 5 Public Apify Actors:** [apify.com/0xnut6](https://apify.com/0xnut6) · **Free n8n Templates:** [kentsmallt.github.io/apify-n8n-templates](https://kentsmallt.github.io/apify-n8n-templates/)
 - **Related One-Time Pro Kits on Gumroad:** [Solopreneur AI Automation Vault ($24)](https://nutty230.gumroad.com/l/solopreneur-ai-automation-vault) · [All kits at nutty230.gumroad.com](https://nutty230.gumroad.com/)
 - **Verify Builder Identity:** [GitHub `kentsmallt`](https://github.com/kentsmallt) · [X `@0xnut6`](https://x.com/0xnut6) (Ex-Acer mobile firmware R&D engineer)
